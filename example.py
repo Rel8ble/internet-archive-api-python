@@ -33,7 +33,7 @@ run = client.actor(ACTOR).call(run_input={
 FIELDS = ["title", "creator", "year", "downloads", "downloads_last_month",
           "license", "pages", "pdf", "epub", "url"]
 rows = []
-for it in client.dataset(run["defaultDatasetId"]).iterate_items():
+for it in client.dataset(run.default_dataset_id).iterate_items():
     files = it.get("files") or []
     pdf = next((f["url"] for f in files if f["name"].lower().endswith(".pdf")), "")
     epub = next((f["url"] for f in files if f["name"].lower().endswith(".epub")), "")
@@ -65,7 +65,7 @@ run = client.actor(ACTOR).call(run_input={
     "includeFiles": True,
     "fileFormats": ["mp3"],
 })
-for it in client.dataset(run["defaultDatasetId"]).iterate_items():
+for it in client.dataset(run.default_dataset_id).iterate_items():
     mp3s = it.get("files") or []
     hours = sum(f.get("lengthSeconds") or 0 for f in mp3s) / 3600
     print(f"\n{it['title']}: {len(mp3s)} MP3 files, {hours:.1f} hours of audio")

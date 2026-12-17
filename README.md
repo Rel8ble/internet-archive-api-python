@@ -11,7 +11,7 @@ The actor calls archive.org's own public search and metadata APIs over plain HTT
 ## Quick start (Python)
 
 ```bash
-pip install apify-client
+pip install "apify-client>=3"
 ```
 
 ```python
@@ -28,7 +28,7 @@ run = client.actor("rel8ble/internet-archive-scraper").call(run_input={
     "fileFormats": ["pdf", "epub"],
 })
 
-for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+for item in client.dataset(run.default_dataset_id).iterate_items():
     print(item["downloads"], item["year"], item["title"])
     for f in item.get("files", []):
         print("   ", f["format"], f["url"])
